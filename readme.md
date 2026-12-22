@@ -28,7 +28,7 @@ Save the token in a file called `token.txt` in the same directory as the script 
 | `BRING_PASSWORD`  | Your Bring account password                                                                                           |                              | **Yes**  |
 | `SYNC_MODE`       | 0 = bidirectional, 1 = bring master, 2 = google master                                                                | 0                            | No       |
 | `TIMEOUT`         | Timeout between syncs in *minutes* \| 0 = only run once (with the provided docker-compose it will restart infinitely) | 60                           | No       |
-| `BRING_LIST_NAME` | Name of your Bring List                                                                                               | Using first list in Response | No       | 
+| `BRING_LIST_NAME` | If set, must match exactly one Bring list name (case-sensitive) or sync stops. | First list if unset or empty | No |
 | `BRING_LANGUAGE_CODE` | Optional: Override Bring article language for the selected list, e.g. `en-US`, `de-DE`, or `fr-FR` | Keep existing Bring list language | No       |
 | `GOOGLE_TOKEN`    | Master Token (See ### Acquire Master token)                                                                           |                              | No       |
 
