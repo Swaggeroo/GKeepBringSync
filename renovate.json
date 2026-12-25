@@ -1,14 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "reviewers": ["Swaggeroo"],
-  "extends": [
-    "config:recommended"
-  ],
-  "packageRules": [
-    {
-      "matchUpdateTypes": ["patch","minor"],
-      "automerge": true,
-      "ignoreTests": true
-    }
-  ]
+  "extends": ["github>Swaggeroo/ci-workflows"]
 }
