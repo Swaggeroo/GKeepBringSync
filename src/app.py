@@ -394,9 +394,16 @@ def get_bring_list(lists: List[dict]) -> dict:
 
     matches = [item for item in lists if item["name"] == BRING_LIST_NAME]
     if not matches:
-        raise ValueError("No Bring list matches BRING_LIST_NAME.")
+        available = ", ".join(repr(item["name"]) for item in lists)
+        raise ValueError(
+            f"No Bring list matches BRING_LIST_NAME={BRING_LIST_NAME!r}. "
+            f"Available lists: {available}."
+        )
     if len(matches) > 1:
-        raise ValueError("Multiple Bring lists match BRING_LIST_NAME.")
+        raise ValueError(
+            f"Multiple ({len(matches)}) Bring lists match "
+            f"BRING_LIST_NAME={BRING_LIST_NAME!r}."
+        )
     return matches[0]
 
 

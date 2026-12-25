@@ -64,13 +64,19 @@ class TestBringListSelection(unittest.TestCase):
 
     @patch("src.app.BRING_LIST_NAME", "work")
     def test_missing_exact_match_does_not_fall_back(self):
-        with self.assertRaisesRegex(ValueError, "BRING_LIST_NAME"):
+        with self.assertRaisesRegex(
+            ValueError,
+            r"No Bring list matches BRING_LIST_NAME='work'\. Available lists: 'Home', 'Work'\.",
+        ):
             get_bring_list(self.lists)
 
     @patch("src.app.BRING_LIST_NAME", "Home")
     def test_duplicate_names_are_ambiguous(self):
         self.lists.append({"name": "Home", "listUuid": "third"})
-        with self.assertRaisesRegex(ValueError, "BRING_LIST_NAME"):
+        with self.assertRaisesRegex(
+            ValueError,
+            r"Multiple \(2\) Bring lists match BRING_LIST_NAME='Home'\.",
+        ):
             get_bring_list(self.lists)
 
     @patch("src.app.BRING_LIST_NAME", None)
