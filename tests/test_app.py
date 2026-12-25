@@ -41,8 +41,42 @@ from src.app import (
     build_bring_items,
     merge_duplicates,
     BringClient,
+    get_bring_list,
     BRING_LANGUAGE_CODE,
 )
+
+
+class TestBringListSelection(unittest.TestCase):
+    def setUp(self):
+        self.lists = [
+            {"name": "Home", "listUuid": "first"},
+            {"name": "Work", "listUuid": "second"},
+        ]
+
+    def test_unset_or_empty_name_uses_first_list(self):
+        for name in (None, ""):
+            with self.subTest(name=name), patch("src.app.BRING_LIST_NAME", name):
+                self.assertIs(get_bring_list(self.lists), self.lists[0])
+
+    @patch("src.app.BRING_LIST_NAME", "Work")
+    def test_selects_exact_match(self):
+        self.assertIs(get_bring_list(self.lists), self.lists[1])
+
+    @patch("src.app.BRING_LIST_NAME", "work")
+    def test_missing_exact_match_does_not_fall_back(self):
+        with self.assertRaisesRegex(ValueError, "BRING_LIST_NAME"):
+            get_bring_list(self.lists)
+
+    @patch("src.app.BRING_LIST_NAME", "Home")
+    def test_duplicate_names_are_ambiguous(self):
+        self.lists.append({"name": "Home", "listUuid": "third"})
+        with self.assertRaisesRegex(ValueError, "BRING_LIST_NAME"):
+            get_bring_list(self.lists)
+
+    @patch("src.app.BRING_LIST_NAME", None)
+    def test_no_lists_available(self):
+        with self.assertRaisesRegex(ValueError, "No Bring lists"):
+            get_bring_list([])
 
 
 class TestGKeepBringSync(unittest.TestCase):

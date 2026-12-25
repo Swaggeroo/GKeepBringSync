@@ -386,17 +386,18 @@ def delete_duplicates(keep_list: gkeepapi.node.List) -> None:
 
 
 def get_bring_list(lists: List[dict]) -> dict:
-    """
-    Returns the Bring list that matches the name provided in the environment variable 'BRING_LIST_NAME'.
-    If 'BRING_LIST_NAME' is not set, it returns the first list.
-    :param lists: The list of Bring lists.
-    :return: The selected Bring list.
-    """
-    if BRING_LIST_NAME:
-        for bring_list in lists:
-            if bring_list["name"] == BRING_LIST_NAME:
-                return bring_list
-    return lists[0]
+    """Select the unique named list, or the first list if no name is configured."""
+    if not lists:
+        raise ValueError("No Bring lists are available.")
+    if not BRING_LIST_NAME:
+        return lists[0]
+
+    matches = [item for item in lists if item["name"] == BRING_LIST_NAME]
+    if not matches:
+        raise ValueError("No Bring list matches BRING_LIST_NAME.")
+    if len(matches) > 1:
+        raise ValueError("Multiple Bring lists match BRING_LIST_NAME.")
+    return matches[0]
 
 
 def getAllItemsBring(bring_list: dict) -> list[ShoppingItem]:
